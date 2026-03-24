@@ -13,3 +13,18 @@
     scrollbar-width: thin;
   }
 }
+
+@keyframes drawer-slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.drawer-slide-in {
+  animation: drawer-slide-in 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+}

@@ -10,15 +10,16 @@ import CategoryBreakdown from "@/components/CategoryBreakdown";
 import ExpenseForm from "@/components/ExpenseForm";
 import ExpenseList from "@/components/ExpenseList";
 import EditModal from "@/components/EditModal";
+import CloudExportPanel from "@/components/CloudExportPanel";
 import { useExpenses } from "@/hooks/useExpenses";
 import { Expense } from "@/types/expense";
-import { exportToCSV } from "@/utils/export";
 
 export default function Home() {
   const { expenses, isLoaded, addExpense, updateExpense, deleteExpense, deleteMultiple } =
     useExpenses();
   const [activeView, setActiveView] = useState<ActiveView>("dashboard");
   const [editingExpense, setEditingExpense] = useState<Expense | null>(null);
+  const [showExportHub, setShowExportHub] = useState(false);
 
   if (!isLoaded) {
     return (
@@ -31,31 +32,29 @@ export default function Home() {
     );
   }
 
-  function handleExport() {
-    if (expenses.length === 0) {
-      alert("No expenses to export.");
-      return;
-    }
-    exportToCSV(expenses);
-  }
-
   return (
     <div className="min-h-screen bg-gray-50">
       <Navigation
         activeView={activeView}
         onViewChange={setActiveView}
-        onExport={handleExport}
+        onExport={() => setShowExportHub(true)}
       />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Dashboard View */}
         {activeView === "dashboard" && (
           <div className="space-y-6">
-            <div>
-              <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
-              <p className="text-sm text-gray-500 mt-1">
-                Your spending overview
-              </p>
+            <div className="flex items-center justify-between">
+              <div>
+                <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
+                <p className="text-sm text-gray-500 mt-1">Your spending overview</p>
+              </div>
+              <button
+                onClick={() => setShowExportHub(true)}
+                className="flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 rounded-lg transition-all shadow-sm"
+              >
+                ☁️ Export Hub
+              </button>
             </div>
 
             <SummaryCards expenses={expenses} />
@@ -81,16 +80,22 @@ export default function Home() {
             <div className="flex items-center justify-between">
               <div>
                 <h1 className="text-2xl font-bold text-gray-900">Expenses</h1>
-                <p className="text-sm text-gray-500 mt-1">
-                  Manage and review all your expenses
-                </p>
+                <p className="text-sm text-gray-500 mt-1">Manage and review all your expenses</p>
               </div>
-              <button
-                onClick={() => setActiveView("add")}
-                className="flex items-center gap-1.5 px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium rounded-lg transition-colors shadow-sm"
-              >
-                + Add Expense
-              </button>
+              <div className="flex gap-2">
+                <button
+                  onClick={() => setShowExportHub(true)}
+                  className="flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 rounded-lg transition-all shadow-sm"
+                >
+                  ☁️ Export Hub
+                </button>
+                <button
+                  onClick={() => setActiveView("add")}
+                  className="flex items-center gap-1.5 px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium rounded-lg transition-colors shadow-sm"
+                >
+                  + Add Expense
+                </button>
+              </div>
             </div>
 
             <ExpenseList
@@ -107,17 +112,10 @@ export default function Home() {
           <div className="space-y-6">
             <div>
               <h1 className="text-2xl font-bold text-gray-900">Add Expense</h1>
-              <p className="text-sm text-gray-500 mt-1">
-                Record a new expense
-              </p>
+              <p className="text-sm text-gray-500 mt-1">Record a new expense</p>
             </div>
-
             <div className="max-w-lg">
-              <ExpenseForm
-                onSubmit={(data) => {
-                  addExpense(data);
-                }}
-              />
+              <ExpenseForm onSubmit={(data) => { addExpense(data); }} />
             </div>
           </div>
         )}
@@ -129,6 +127,14 @@ export default function Home() {
           expense={editingExpense}
           onSave={(id, data) => updateExpense(id, data)}
           onClose={() => setEditingExpense(null)}
+        />
+      )}
+
+      {/* Cloud Export Hub */}
+      {showExportHub && (
+        <CloudExportPanel
+          expenses={expenses}
+          onClose={() => setShowExportHub(false)}
         />
       )}
     </div>

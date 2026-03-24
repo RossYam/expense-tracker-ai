@@ -1,6 +1,6 @@
 "use client";
 
-import { LayoutDashboard, List, PlusCircle, Download } from "lucide-react";
+import { LayoutDashboard, List, PlusCircle, CloudUpload } from "lucide-react";
 
 export type ActiveView = "dashboard" | "expenses" | "add";
 
@@ -49,14 +49,13 @@ export default function Navigation({ activeView, onViewChange, onExport }: Navig
             ))}
           </nav>
 
-          {/* Export */}
+          {/* Export Hub button */}
           <button
             onClick={onExport}
-            className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
-            title="Export CSV"
+            className="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 rounded-lg transition-all shadow-sm"
           >
-            <Download size={18} />
-            <span className="hidden sm:inline">Export</span>
+            <CloudUpload size={16} />
+            <span className="hidden sm:inline">Export Hub</span>
           </button>
         </div>
       </div>
