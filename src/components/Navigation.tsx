@@ -1,6 +1,6 @@
 "use client";
 
-import { LayoutDashboard, List, PlusCircle, Download } from "lucide-react";
+import { LayoutDashboard, List, PlusCircle, FileOutput } from "lucide-react";
 
 export type ActiveView = "dashboard" | "expenses" | "add";
 
@@ -49,13 +49,13 @@ export default function Navigation({ activeView, onViewChange, onExport }: Navig
             ))}
           </nav>
 
-          {/* Export */}
+          {/* Export — opens advanced modal */}
           <button
             onClick={onExport}
-            className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
-            title="Export CSV"
+            className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-brand-600 hover:text-brand-800 hover:bg-brand-50 rounded-lg transition-colors border border-brand-200"
+            title="Export Data"
           >
-            <Download size={18} />
+            <FileOutput size={18} />
             <span className="hidden sm:inline">Export</span>
           </button>
         </div>
